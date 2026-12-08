@@ -30,6 +30,13 @@
 // RENDER-EXACT-DAG: #define __OFFLOAD_ARCH_IGCA_RENDER__ 15
 // RENDER-EXACT-DAG: #define __OFFLOAD_ARCH_IGCA_RENDER_EXACT__ 15
 
+/// The driver passes --offload-arch on to the SYCL device compilation as the
+/// target CPU, so the macros are defined there too:
+// RUN: %clang --target=x86_64-unknown-linux-gnu -fsycl -fsycl-device-only \
+// RUN:   --offload-targets=spirv64-unknown-unknown --offload-arch=igca_20c \
+// RUN:   -E -dM %s \
+// RUN:   | FileCheck %s --check-prefix=COMPUTE --implicit-check-not=__OFFLOAD_ARCH_IGCA
+
 /// No IGCA macros should be defined without an IGCA target:
 // RUN: %clang_cc1 %s -fsycl-is-device -E -dM \
 // RUN:   | FileCheck %s --check-prefix=NONE --implicit-check-not=__OFFLOAD_ARCH_IGCA
